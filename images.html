@@ -25,7 +25,7 @@ body{
 }
 /* hero stripe echoes the landing page */
 .head{
-  position:relative; padding:calc(56*var(--u)) calc(64*var(--u)) calc(40*var(--u));
+  position:relative; padding:calc(104*var(--u)) calc(64*var(--u)) calc(40*var(--u));
   border-bottom:calc(1*var(--u)) solid rgba(255,255,255,.12);
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));
 }
@@ -195,6 +195,37 @@ a:focus-visible,button:focus-visible{outline:calc(2*var(--u)) solid #bcd4f5;outl
   .dock a{padding:max(calc(9*var(--u)),7px) max(calc(14*var(--u)),12px)}
 }
 
+/* ── 左上角品牌 Logo ── */
+.brand{position:fixed;left:calc(30*var(--u));top:calc(22*var(--u));z-index:80;
+  display:inline-flex;align-items:center;gap:max(calc(10*var(--u)),7px);
+  padding:max(calc(6*var(--u)),4px) max(calc(16*var(--u)),12px) max(calc(6*var(--u)),4px) max(calc(6*var(--u)),4px);
+  border-radius:999px;text-decoration:none;
+  background:rgba(16,22,36,.52);
+  border:calc(1*var(--u)) solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(calc(30*var(--u))) saturate(150%);
+  backdrop-filter:blur(calc(30*var(--u))) saturate(150%);
+  box-shadow:0 calc(12*var(--u)) calc(34*var(--u)) rgba(6,14,30,.22),
+    inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.09);
+  transition:background-color .3s ease,transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease}
+.brand:hover{background:rgba(12,17,29,.78);transform:translateY(calc(-2*var(--u)));
+  box-shadow:0 calc(16*var(--u)) calc(38*var(--u)) rgba(6,14,30,.34),
+    inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.12)}
+.brand-mark{flex:none;width:max(calc(34*var(--u)),28px);height:max(calc(34*var(--u)),28px);
+  border-radius:40%;display:grid;place-items:center;color:#0c1730;
+  background:linear-gradient(155deg,#ffffff 0%,#dfe9f7 55%,#bfd2ec 100%);
+  box-shadow:0 calc(4*var(--u)) calc(12*var(--u)) rgba(0,0,0,.28),
+    inset 0 0 0 1px rgba(255,255,255,.7)}
+.brand-mark svg{width:64%;height:64%;display:block}
+.brand-word{font-size:max(calc(19*var(--u)),15px);font-weight:520;letter-spacing:.04em;
+  line-height:1;color:#fff;white-space:nowrap;
+  text-shadow:0 calc(1*var(--u)) calc(8*var(--u)) rgba(4,10,24,.35)}
+.brand-word b{font-weight:800;letter-spacing:.01em;margin-left:.01em}
+@media (max-width:560px){
+  .brand{left:max(calc(14*var(--u)),10px);top:calc(14*var(--u));
+    padding:max(calc(5*var(--u)),4px)}
+  .brand-word{display:none}
+}
+
 /* ── 页脚：左 Logo · 右联系方式 ── */
 .site-foot{--su:calc(var(--u) * 1.17);position:relative;z-index:2;overflow:hidden;margin-top:calc(24*var(--u));
   background:linear-gradient(180deg,#3d4e6f 0%,#2a3853 20%,#17233b 55%,#0a1220 100%);
@@ -257,6 +288,15 @@ a:focus-visible,button:focus-visible{outline:calc(2*var(--u)) solid #bcd4f5;outl
 </style>
 </head>
 <body>
+<a class="brand" href="index.html" aria-label="LanYY 首页">
+  <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.2 4.2v14.4h9.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+      <path d="M17.5 3c.38 2.3 1.72 3.64 4.02 4.02-2.3.38-3.64 1.72-4.02 4.02-.38-2.3-1.72-3.64-4.02-4.02 2.3-.38 3.64-1.72 4.02-4.02z" fill="currentColor"/>
+    </svg>
+  </span>
+  <span class="brand-word">Lan<b>YY</b></span>
+</a>
 <nav class="dock" id="dock" aria-label="主导航">
   <a href="index.html">首页</a>
   <a href="images.html" class="on">图片</a>
